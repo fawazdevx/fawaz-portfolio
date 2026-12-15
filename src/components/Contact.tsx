@@ -1,124 +1,126 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useState } from "react";
-import { profile, certifications } from "@/data/portfolio";
+import { ArrowUpRight, Mail, Send } from "lucide-react";
+import { profile } from "@/data/portfolio";
+import { callHref } from "@/lib/site";
+import { GithubIcon, LinkedinIcon, XIcon } from "./BrandIcons";
 
-const channels = [
-  { label: "email", value: profile.email, href: `mailto:${profile.email}` },
-  { label: "github", value: `@${profile.githubUser}`, href: profile.socials.github },
-  { label: "linkedin", value: "in/fawazoyebode", href: profile.socials.linkedin },
-  { label: "x", value: `@${profile.twitterHandle}`, href: profile.socials.twitter },
+const interests = ["Backend / API", "Smart contracts", "Full-stack dApp", "AI agents", "Automation", "Security review"];
+
+export const socials = [
+  { label: "GitHub", href: profile.socials.github, Icon: GithubIcon },
+  { label: "LinkedIn", href: profile.socials.linkedin, Icon: LinkedinIcon },
+  { label: "X", href: profile.socials.twitter, Icon: XIcon },
 ];
 
 export default function Contact() {
-  const [copied, setCopied] = useState(false);
-  const [copyError, setCopyError] = useState(false);
+  const [picked, setPicked] = useState<string[]>([]);
 
-  async function copyEmail() {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      setCopied(true);
-      setCopyError(false);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setCopied(false);
-      setCopyError(true);
-    }
+  function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const name = String(data.get("name") ?? "").trim();
+    const contact = String(data.get("contact") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+    const subject = `Project enquiry${name ? ` from ${name}` : ""}`;
+    const body = [
+      `Name: ${name}`,
+      contact && `Reply to: ${contact}`,
+      picked.length > 0 && `Interested in: ${picked.join(", ")}`,
+      "",
+      message,
+    ]
+      .filter((l) => l !== false && l !== "")
+      .join("\n");
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
   return (
-    <section id="contact" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:py-28">
-      <motion.div
-        className="glass relative overflow-hidden p-8 sm:p-12"
-      >
-        <div className="grid-bg pointer-events-none absolute inset-0 -z-0 opacity-50" />
-        <div className="relative">
-          <div className="flex items-center gap-4">
-            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              let&apos;s work together
+    <section id="contact" className="wrap py-20 sm:py-28">
+      <div className="panel relative overflow-hidden p-6 sm:p-12">
+        <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-violet/30 blur-3xl" />
+        <div className="relative grid gap-12 lg:grid-cols-2">
+          <div>
+            <p className="eyebrow flex items-center gap-3">
+              <span className="text-violet">06</span>
+              <span className="h-px w-8 bg-violet/50" />
+              Contact
+            </p>
+            <h2 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
+              Let&apos;s build something that <span className="accent">ships.</span>
             </h2>
-          </div>
-
-          <p className="mt-4 max-w-xl text-muted">
-            I&apos;m open to{" "}
-            <span className="text-purple-bright">full-time backend and Web3 developer roles</span>,
-            and take on select freelance projects. The fastest way to reach me is email.
-          </p>
-          <p className="mt-3 font-mono text-xs text-cyan/70">
-            usually replies within 1–2 business days
-          </p>
-
-          {/* terminal-style block */}
-          <div className="glow-border mt-8 max-w-xl rounded-lg bg-black/40 p-4 font-mono text-sm">
-            <div className="mb-2 flex gap-1.5">
-              <span className="h-3 w-3 rounded-full bg-rose-400/70" />
-              <span className="h-3 w-3 rounded-full bg-amber-400/70" />
-              <span className="h-3 w-3 rounded-full bg-emerald-400/70" />
-            </div>
-            <p className="text-gray-400">
-              <span className="text-cyan">fawaz@portfolio</span>
-              <span className="text-muted">:~$</span> contact --reach-out
+            <p className="mt-5 max-w-md text-lg text-mist">
+              Have a backend, contract or dApp in mind? Tell me about it and I&apos;ll reply within a day or two.
             </p>
-            <p className="mt-1 text-purple-bright">
-              ↳ {profile.location}
-            </p>
-          </div>
-
-          <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            {channels.map((c) => (
-              <a
-                key={c.label}
-                href={c.href}
-                target={c.href.startsWith("mailto") ? undefined : "_blank"}
-                rel="noopener noreferrer"
-                className="glass-hover flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3 transition-colors"
-              >
-                <span className="font-mono text-xs text-cyan">
-                  {c.label}
-                </span>
-                <span className="font-mono text-sm text-gray-300">{c.value} →</span>
+            <div className="mt-8 flex flex-col gap-3 sm:max-w-sm">
+              <a href={callHref} className="btn btn-primary justify-between">
+                Book a call <ArrowUpRight size={16} />
               </a>
-            ))}
-          </div>
-          <button
-            type="button"
-            onClick={copyEmail}
-            className="mt-3 rounded-lg border border-cyan/25 bg-cyan/[0.04] px-4 py-3 font-mono text-xs text-cyan transition-colors hover:border-cyan/60 hover:bg-cyan/10"
-          >
-            {copied
-              ? "email_copied ✓"
-              : copyError
-                ? "copy_failed — use the email link above"
-                : "copy_email_address"}
-          </button>
-
-          <div className="mt-10">
-            <h3 className="mb-3 font-mono text-xs text-muted">
-              certifications & training
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {certifications.map((c) => (
-                <span
-                  key={c}
-                  className="rounded-md border border-purple/20 bg-purple/[0.06] px-3 py-1.5 font-mono text-xs text-gray-300"
-                >
-                  {c}
+              <a href={`mailto:${profile.email}`} className="btn btn-ghost justify-between">
+                <span className="flex items-center gap-2">
+                  <Mail size={16} /> {profile.email}
                 </span>
-              ))}
+                <ArrowUpRight size={16} />
+              </a>
             </div>
+            <ul className="mt-8 flex gap-2">
+              {socials.map(({ label, href, Icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="grid h-11 w-11 place-items-center rounded-full border border-[var(--line)] text-mist hover:border-violet hover:text-fg"
+                  >
+                    <Icon size={17} />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-      </motion.div>
 
-      <footer className="mt-12 flex flex-col items-center gap-2 border-t border-white/5 pt-8 text-center font-mono text-xs text-muted">
-        <p>
-          built with next.js · typescript · tailwind · framer motion
-        </p>
-        <p className="text-muted/60">
-          © {profile.fullName} — designed & shipped, not just claimed.
-        </p>
-      </footer>
+          <form onSubmit={submit} className="space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="block">
+                <span className="mb-1.5 block text-sm text-mist">Name</span>
+                <input name="name" required className="field" placeholder="Your name" autoComplete="name" />
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block text-sm text-mist">Email or Telegram</span>
+                <input name="contact" required className="field" placeholder="How do I reach you?" />
+              </label>
+            </div>
+            <fieldset>
+              <legend className="mb-2 text-sm text-mist">I&apos;m interested in</legend>
+              <div className="flex flex-wrap gap-2">
+                {interests.map((i) => {
+                  const on = picked.includes(i);
+                  return (
+                    <button
+                      type="button"
+                      key={i}
+                      aria-pressed={on}
+                      onClick={() => setPicked((p) => (on ? p.filter((x) => x !== i) : [...p, i]))}
+                      className="tab border-[var(--line)]"
+                    >
+                      {i}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+            <label className="block">
+              <span className="mb-1.5 block text-sm text-mist">Message</span>
+              <textarea name="message" required rows={5} className="field resize-y" placeholder="What are you building?" />
+            </label>
+            <button type="submit" className="btn btn-primary w-full">
+              <Send size={16} /> Send via email
+            </button>
+          </form>
+        </div>
+      </div>
     </section>
   );
 }

@@ -1,146 +1,118 @@
-"use client";
+import fs from "node:fs";
+import path from "node:path";
+import Image from "next/image";
+import { ArrowDown, MapPin } from "lucide-react";
+import { builtOn, profile, projects, stats } from "@/data/portfolio";
+import { callHref } from "@/lib/site";
+import PlayCard from "./PlayCard";
+import ProjectThumb from "./ProjectThumb";
 
-import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
-import { profile } from "@/data/portfolio";
-
-function useTypewriter(words: string[]) {
-  const [index, setIndex] = useState(0);
-  const [text, setText] = useState("");
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    const current = words[index % words.length];
-    const speed = deleting ? 35 : 75;
-    const t = setTimeout(() => {
-      if (!deleting) {
-        const next = current.slice(0, text.length + 1);
-        setText(next);
-        if (next === current) {
-          setTimeout(() => setDeleting(true), 1400);
-        }
-      } else {
-        const next = current.slice(0, text.length - 1);
-        setText(next);
-        if (next === "") {
-          setDeleting(false);
-          setIndex((i) => i + 1);
-        }
-      }
-    }, speed);
-    return () => clearTimeout(t);
-  }, [text, deleting, index, words]);
-
-  return text;
-}
-
-const fade = {
-  hidden: { opacity: 0, y: 24 },
-  show: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.12, duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
-  }),
-};
+const hasPortrait = fs.existsSync(path.join(process.cwd(), "public", profile.portrait));
 
 export default function Hero() {
-  const reduced = useReducedMotion();
-  const typed = useTypewriter(profile.roles);
-  const role = reduced ? profile.roles[0] : typed;
-
+  const recent = projects.slice(0, 8);
   return (
-    <section
-      id="top"
-      className="relative flex min-h-screen flex-col items-center justify-center px-5 pt-24 text-center"
-    >
-      <div className="grid-bg pointer-events-none absolute inset-0 -z-10" />
+    <section id="top" className="relative pt-28 sm:pt-32">
+      <div className="wrap grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+        <div>
+          {profile.available && (
+            <span className="chip">
+              <span className="pulse-dot h-2 w-2 rounded-full bg-ok" />
+              Open for projects
+            </span>
+          )}
+          <p className="mt-6 text-lg text-mist">
+            Hi, I&apos;m <span className="font-semibold text-fg">{profile.name}</span> · Backend &amp; Web3 Developer
+          </p>
+          <h1 className="mt-3 text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl">
+            Turning hard problems into <span className="accent">software that ships.</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-mist">{profile.tagline}</p>
 
-      <motion.div
-        variants={fade}
-        initial="hidden"
-        animate="show"
-        custom={0}
-        className="pill mb-6 px-4 py-1.5 font-mono text-xs text-cyan"
-      >
-        <span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-cyan align-middle" />
-        open to full-time backend & Web3 roles
-      </motion.div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#work" className="btn btn-primary">
+              View my work <ArrowDown size={16} />
+            </a>
+            <a href={callHref} className="btn btn-ghost">
+              Book a call
+            </a>
+          </div>
 
-      <motion.h1
-        variants={fade}
-        initial="hidden"
-        animate="show"
-        custom={1}
-        className="max-w-4xl text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl"
-      >
-        <span className="text-white">Fawaz </span>
-        <span className="gradient-text glow-purple">Oyebode</span>
-      </motion.h1>
+          <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
+            {stats.map((s) => (
+              <div key={s.label}>
+                <dt className="sr-only">{s.label}</dt>
+                <dd className="text-3xl font-semibold">{s.value}</dd>
+                <dd className="text-sm text-mist">{s.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
 
-      <motion.div
-        variants={fade}
-        initial="hidden"
-        animate="show"
-        custom={3}
-        className="mt-6 h-8 font-mono text-lg text-purple-bright sm:text-2xl"
-      >
-        <span className="text-muted">&gt; </span>
-        {role}
-        <span className="caret" aria-hidden="true">█</span>
-      </motion.div>
+        <div className="relative mx-auto w-full max-w-md">
+          <div className="absolute inset-x-6 bottom-0 top-10 rounded-[2rem] bg-gradient-to-br from-violet/50 via-violet-deep/30 to-orchid/30 blur-2xl" />
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-[var(--line-strong)] bg-gradient-to-b from-panel-2 to-panel">
+            <div className="canvas-dots absolute inset-0 opacity-60" />
+            {hasPortrait ? (
+              <Image
+                src={profile.portrait}
+                alt={`Portrait of ${profile.name}`}
+                fill
+                priority
+                sizes="(min-width: 1024px) 420px, 90vw"
+                className="object-cover object-bottom"
+              />
+            ) : (
+              <div className="absolute inset-0 grid place-items-center">
+                <span className="accent text-[9rem] leading-none">FO</span>
+              </div>
+            )}
+            <div className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-2xl border border-[var(--line)] bg-ink/70 px-4 py-3 backdrop-blur-md">
+              <span className="flex items-center gap-2 text-sm">
+                <MapPin size={15} className="text-lilac" /> {profile.location}
+              </span>
+              <span className="font-mono text-xs text-mist">@{profile.githubUser}</span>
+            </div>
+          </div>
+          <div className="relative -mt-8 flex justify-center px-6 lg:-ml-16 lg:justify-start">
+            <PlayCard />
+          </div>
+        </div>
+      </div>
 
-      <motion.p
-        variants={fade}
-        initial="hidden"
-        animate="show"
-        custom={4}
-        className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
-      >
-        {profile.tagline}
-      </motion.p>
-
-      <motion.div
-        variants={fade}
-        initial="hidden"
-        animate="show"
-        custom={5}
-        className="mt-10 flex flex-wrap items-center justify-center gap-4"
-      >
-        <a
-          href="#projects"
-          className="glow-border rounded-lg bg-purple px-6 py-3 font-mono text-sm font-semibold text-white transition-transform hover:scale-[1.03]"
-        >
-          ▸ view_selected_work
-        </a>
-        <a
-          href="#contact"
-          className="rounded-lg border border-purple/40 px-6 py-3 font-mono text-sm font-semibold text-purple-bright transition-colors hover:border-cyan hover:text-cyan"
-        >
-          start_a_conversation
-        </a>
-      </motion.div>
-      <motion.a
-        href={profile.resumeUrl}
-        download
-        variants={fade}
-        initial="hidden"
-        animate="show"
-        custom={6}
-        className="mt-4 font-mono text-xs text-muted transition-colors hover:text-cyan"
-      >
-        ↓ download_resume
-      </motion.a>
-
-      <motion.a
-        href="#about"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2 }}
-        className="absolute bottom-8 font-mono text-xs text-muted"
-        aria-label="Scroll down"
-      >
-        <span className="block animate-bounce">↓ scroll</span>
-      </motion.a>
+      {/* Recent work strip */}
+      <div className="wrap mt-16">
+        <div className="mb-4 flex items-center justify-between">
+          <p className="eyebrow">Recent {recent.length}</p>
+          <a href="#work" className="text-sm text-mist hover:text-lilac">See all →</a>
+        </div>
+        <div className="marquee overflow-hidden">
+          <div className="marquee-track">
+            {[...recent, ...recent].map((p, i) => (
+              <a
+                key={`${p.name}-${i}`}
+                href="#work"
+                aria-hidden={i >= recent.length}
+                tabIndex={i >= recent.length ? -1 : undefined}
+                className="panel-hover relative block aspect-[16/10] w-64 shrink-0 overflow-hidden rounded-2xl border border-[var(--line)] sm:w-72"
+              >
+                <ProjectThumb project={p} sizes="288px" />
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 to-transparent px-4 pb-3 pt-8 text-sm font-medium">
+                  {p.name}
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 border-y border-[var(--line)] py-5">
+          <span className="eyebrow !text-mist">Built on</span>
+          {builtOn.map((b) => (
+            <span key={b} className="text-sm font-medium text-fg/70">
+              {b}
+            </span>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

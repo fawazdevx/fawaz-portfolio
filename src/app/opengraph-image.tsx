@@ -17,7 +17,7 @@ export default function OpengraphImage() {
           justifyContent: "space-between",
           padding: "72px",
           background:
-            "radial-gradient(1200px 630px at 75% -10%, #1a1030 0%, #0a0a0f 55%)",
+            "radial-gradient(1200px 630px at 75% -10%, #6d28d9 0%, #0a0612 55%)",
           fontFamily: "sans-serif",
         }}
       >
@@ -27,7 +27,7 @@ export default function OpengraphImage() {
             position: "absolute",
             inset: 0,
             backgroundImage:
-              "linear-gradient(rgba(139,92,246,0.10) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,0.10) 1px, transparent 1px)",
+              "linear-gradient(rgba(167,139,250,0.10) 1px, transparent 1px), linear-gradient(90deg, rgba(167,139,250,0.10) 1px, transparent 1px)",
             backgroundSize: "56px 56px",
           }}
         />
@@ -39,12 +39,12 @@ export default function OpengraphImage() {
             alignItems: "center",
             gap: "16px",
             fontSize: 28,
-            color: "#8b8ba7",
+            color: "#a89cc8",
           }}
         >
-          <span style={{ color: "#22d3ee" }}>~/</span>
+          <span style={{ color: "#f4f0ff" }}>~/</span>
           <span style={{ color: "#e6e6f0" }}>fawaz_oyebode</span>
-          <span style={{ color: "#8b5cf6" }}>_</span>
+          <span style={{ color: "#e879f9" }}>_</span>
         </div>
 
         {/* middle: name + role */}
@@ -61,7 +61,7 @@ export default function OpengraphImage() {
             <span style={{ color: "#ffffff" }}>Fawaz&nbsp;</span>
             <span
               style={{
-                background: "linear-gradient(120deg, #a78bfa, #22d3ee)",
+                background: "linear-gradient(120deg, #c4b5fd, #f4f0ff)",
                 backgroundClip: "text",
                 color: "transparent",
               }}
@@ -69,8 +69,8 @@ export default function OpengraphImage() {
               Oyebode
             </span>
           </div>
-          <div style={{ display: "flex", fontSize: 40, color: "#a78bfa" }}>
-            <span style={{ color: "#8b8ba7" }}>&gt;&nbsp;</span>
+          <div style={{ display: "flex", fontSize: 40, color: "#c4b5fd" }}>
+            <span style={{ color: "#a89cc8" }}>&gt;&nbsp;</span>
             Backend &amp; Web3 Developer
           </div>
         </div>
@@ -90,9 +90,9 @@ export default function OpengraphImage() {
                 style={{
                   display: "flex",
                   fontSize: 24,
-                  color: "#c4b5fd",
-                  border: "1px solid rgba(139,92,246,0.4)",
-                  background: "rgba(139,92,246,0.10)",
+                  color: "#f4f0ff",
+                  border: "1px solid rgba(167,139,250,0.4)",
+                  background: "rgba(167,139,250,0.10)",
                   borderRadius: "9999px",
                   padding: "8px 22px",
                 }}
@@ -101,8 +101,8 @@ export default function OpengraphImage() {
               </div>
             ))}
           </div>
-          <div style={{ display: "flex", fontSize: 26, color: "#22d3ee" }}>
-            {profile.githubUser ? "fawazoyebode.vercel.app" : ""}
+          <div style={{ display: "flex", fontSize: 26, color: "#f4f0ff" }}>
+            {profile.githubUser ? "fawazoyebode.tech" : ""}
           </div>
         </div>
       </div>

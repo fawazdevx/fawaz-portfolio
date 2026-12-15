@@ -12,9 +12,10 @@ async function getEvents(): Promise<Event[] | null> {
     const res = await fetch(
       `https://api.github.com/users/${profile.githubUser}/events/public?per_page=30`,
       {
+        signal: AbortSignal.timeout(4500),
         headers: { Accept: "application/vnd.github+json" },
         next: { revalidate: 3600 },
-      }
+      },
     );
     if (!res.ok) return null;
     return (await res.json()) as Event[];
@@ -47,17 +48,17 @@ export default async function GitHubActivity() {
   const events = await getEvents();
 
   return (
-    <div className="glass overflow-hidden">
-      <div className="flex items-center justify-between border-b border-white/5 px-5 py-3">
-        <div className="flex items-center gap-2 font-mono text-xs text-muted">
+    <div className="panel overflow-hidden">
+      <div className="flex items-center justify-between border-b border-white/5 px-5 py-3 flex-wrap gap-2">
+        <div className="flex items-center gap-2 font-mono text-xs text-mist">
           <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-          live_github_activity
+          GitHub activity
         </div>
         <a
           href={profile.socials.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-mono text-xs text-purple-bright hover:text-cyan"
+          className="font-mono text-xs text-lilac hover:text-orchid"
         >
           @{profile.githubUser} →
         </a>
@@ -66,19 +67,19 @@ export default async function GitHubActivity() {
       <div className="max-h-[280px] space-y-1 overflow-y-auto p-4 font-mono text-xs">
         {events && events.length > 0 ? (
           events.slice(0, 12).map((e, i) => (
-            <div key={i} className="flex gap-3 py-1 text-gray-400">
-              <span className="text-purple/60">▸</span>
-              <span className="flex-1 truncate text-gray-300">{label(e)}</span>
+            <div key={i} className="flex gap-3 py-1 text-mist">
+              <span className="text-violet">▸</span>
+              <span className="flex-1 truncate text-fg/85">{label(e)}</span>
             </div>
           ))
         ) : (
-          <p className="py-2 text-muted">
+          <p className="py-2 text-mist">
             ◷ activity feed unavailable right now — visit{" "}
             <a
               href={profile.socials.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-purple-bright hover:text-cyan"
+              className="text-lilac hover:text-orchid"
             >
               github.com/{profile.githubUser}
             </a>

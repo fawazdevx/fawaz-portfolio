@@ -1,29 +1,33 @@
 import Chrome from "@/components/Chrome";
 import Hero from "@/components/Hero";
+import Studio from "@/components/Studio";
+import Work from "@/components/Work";
 import About from "@/components/About";
-import Projects from "@/components/Projects";
-import NexoraCaseStudy from "@/components/NexoraCaseStudy";
-import Services from "@/components/Services";
-import Skills from "@/components/Skills";
-import BuildLog from "@/components/BuildLog";
-import GitHubActivity from "@/components/GitHubActivity";
+import Tools from "@/components/Tools";
+import Folders from "@/components/Folders";
+import Reviews from "@/components/Reviews";
 import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
+import NexoraCaseStudy from "@/components/NexoraCaseStudy";
+import GitHubActivity from "@/components/GitHubActivity";
 
 export default function Home() {
   return (
-    <main id="main" className="relative">
+    <>
       <Chrome />
-      <Hero />
-      <About />
-      <Projects />
-      <NexoraCaseStudy />
-      <Services />
-      <Skills />
-      <BuildLog>
-        {/* Server component streamed into the client timeline */}
-        <GitHubActivity />
-      </BuildLog>
-      <Contact />
-    </main>
+      <main id="main">
+        <Hero />
+        <Studio />
+        <Work />
+        <About />
+        <Tools />
+        <Folders caseStudy={<NexoraCaseStudy />} activity={<GitHubActivity />} />
+        <section id="reviews" className="wrap pb-8">
+          <Reviews />
+        </section>
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 }

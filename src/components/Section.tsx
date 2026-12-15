@@ -1,28 +1,35 @@
-"use client";
-
-import { motion } from "framer-motion";
-import type { ReactNode } from "react";
-
 export default function Section({
   id,
+  index,
+  label,
   title,
+  intro,
   children,
 }: {
   id: string;
-  index?: string;
-  title: string;
-  children: ReactNode;
+  index: string;
+  label: string;
+  title: React.ReactNode;
+  intro?: string;
+  children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:py-28">
-      <motion.div
-        className="mb-12 flex items-center gap-4"
-      >
-        <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-          {title}
-        </h2>
-        <div className="h-px flex-1 bg-gradient-to-r from-purple/40 to-transparent" />
-      </motion.div>
+    <section id={id} className="wrap py-16 sm:py-20">
+      <header className="mb-10 grid gap-4 sm:mb-14 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div>
+          <p className="eyebrow flex items-center gap-3">
+            <span className="text-violet">{index}</span>
+            <span className="h-px w-8 bg-violet/50" />
+            {label}
+          </p>
+          <h2 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
+            {title}
+          </h2>
+        </div>
+        {intro && (
+          <p className="max-w-sm text-mist lg:text-right">{intro}</p>
+        )}
+      </header>
       {children}
     </section>
   );

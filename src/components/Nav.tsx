@@ -1,116 +1,85 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Menu, SquareTerminal, X } from "lucide-react";
 import { profile } from "@/data/portfolio";
-
-const links = [
-  { href: "#about", label: "about" },
-  { href: "#projects", label: "projects" },
-  { href: "#nexora-case-study", label: "nexora" },
-  { href: "#services", label: "services" },
-  { href: "#skills", label: "skills" },
-  { href: "#log", label: "build_log" },
-  { href: "#contact", label: "contact" },
-];
+import { callHref, navLinks as links } from "@/lib/site";
 
 export default function Nav({ onTerminal }: { onTerminal: () => void }) {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("");
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
-    window.addEventListener("scroll", onScroll);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActive(`#${visible.target.id}`);
-      },
-      { rootMargin: "-25% 0px -60% 0px", threshold: [0.1, 0.3, 0.6] },
-    );
-    links.forEach((link) => {
-      const section = document.querySelector(link.href);
-      if (section) observer.observe(section);
-    });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      observer.disconnect();
-    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "border-b border-purple/20 bg-base/80 backdrop-blur-xl"
-          : "border-b border-transparent"
-      }`}
-    >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-        <a href="#top" className="group flex items-center gap-2 font-mono text-sm">
-          <span className="text-cyan">~/</span>
-          <span className="font-semibold tracking-tight text-white">
-            {profile.name.toLowerCase().replace(" ", "_")}
+    <header className="fixed inset-x-0 top-0 z-50 pt-3">
+      <nav
+        className={`wrap flex items-center justify-between gap-4 rounded-full border px-3 py-2 transition-all sm:px-4 ${
+          scrolled || open
+            ? "border-[var(--line)] bg-ink/75 shadow-[0_10px_40px_-20px_rgb(139_92_246/0.6)] backdrop-blur-xl"
+            : "border-transparent"
+        }`}
+        aria-label="Main"
+      >
+        <a href="#top" className="flex items-center gap-2.5 font-semibold">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet to-orchid text-sm font-bold text-white">
+            F
           </span>
-          <span className="caret text-purple">_</span>
+          <span className="hidden sm:inline">
+            {profile.name}
+            <span className="font-mono text-xs text-mist"> /dev</span>
+          </span>
         </a>
 
-        <ul className="hidden items-center gap-6 font-mono text-sm text-muted lg:flex">
-          {links.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
-                aria-current={active === l.href ? "true" : undefined}
-                className={`transition-colors hover:text-cyan ${
-                  active === l.href ? "text-cyan" : ""
-                }`}
-              >
-                <span className="text-purple/70">#</span>
-                {l.label}
+        <ul className="hidden items-center gap-1 lg:flex">
+          {links.map(([label, href], i) => (
+            <li key={href}>
+              <a href={href} className="rounded-full px-3 py-2 text-sm text-mist hover:bg-white/5 hover:text-fg">
+                <span className="font-mono text-[10px] text-violet">0{i + 1}</span> {label}
               </a>
             </li>
           ))}
         </ul>
 
-        <div className="flex items-center gap-3">
-          <a href={profile.resumeUrl} download className="hidden rounded-lg border border-purple/40 px-3 py-1.5 font-mono text-xs text-purple-bright transition-colors hover:border-cyan hover:text-cyan sm:block">
-            resume
-          </a>
+        <div className="flex items-center gap-2">
           <button
             onClick={onTerminal}
-            className="pill px-3 py-1.5 font-mono text-xs text-purple-bright transition-colors hover:bg-purple/20"
             aria-label="Open terminal"
+            title="Open terminal"
+            className="grid h-10 w-10 place-items-center rounded-full border border-[var(--line)] text-lilac hover:border-violet hover:text-white"
           >
-            ▸ terminal
+            <SquareTerminal size={18} />
           </button>
+          <a href={callHref} className="btn btn-primary !px-4 !py-2.5 text-sm">
+            Book a call
+          </a>
           <button
-            onClick={() => setOpen((v) => !v)}
-            className="font-mono text-xl text-purple lg:hidden"
-            aria-label="Toggle menu"
+            onClick={() => setOpen((o) => !o)}
+            aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            aria-controls="mobile-menu"
+            className="grid h-10 w-10 place-items-center rounded-full border border-[var(--line)] lg:hidden"
           >
-            {open ? "✕" : "≡"}
+            {open ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </nav>
 
       {open && (
-        <ul id="mobile-menu" className="flex flex-col gap-1 border-t border-purple/15 bg-base/95 px-5 py-3 font-mono text-sm lg:hidden">
-          {links.map((l) => (
-            <li key={l.href}>
+        <ul className="wrap panel mt-2 grid gap-1 p-2 lg:hidden">
+          {links.map(([label, href], i) => (
+            <li key={href}>
               <a
-                href={l.href}
+                href={href}
                 onClick={() => setOpen(false)}
-                className={`block rounded px-2 py-2 text-muted hover:text-cyan ${
-                  active === l.href ? "bg-purple/10 text-cyan" : ""
-                }`}
+                className="flex items-center gap-3 rounded-xl px-4 py-3 hover:bg-white/5"
               >
-                <span className="text-purple/70">#</span>
-                {l.label}
+                <span className="font-mono text-xs text-violet">0{i + 1}</span>
+                {label}
               </a>
             </li>
           ))}

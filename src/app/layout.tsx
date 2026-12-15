@@ -1,9 +1,18 @@
+import localFont from "next/font/local";
 import type { Metadata, Viewport } from "next";
-// Fonts are self-hosted via @font-face in globals.css (files in /public/fonts).
-// No build-time fetch to Google Fonts — builds reliably offline.
 import "./globals.css";
 import { profile } from "@/data/portfolio";
 
+const manrope = localFont({
+  src: "../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",
+  weight: "200 800",
+  variable: "--manrope",
+});
+const instrument = localFont({
+  src: "../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2",
+  style: "italic",
+  variable: "--instrument",
+});
 const description =
   "Backend & Web3 developer building production-grade automation tools, smart-contract dApps, and secure backends. Solidity, Motoko, Python, React.";
 
@@ -37,7 +46,10 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#0a0a0f" };
+export const viewport: Viewport = {
+  themeColor: "#0a0612",
+  viewportFit: "cover",
+};
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -45,19 +57,29 @@ const jsonLd = {
   name: profile.fullName,
   url: "https://fawazoyebode.tech",
   jobTitle: "Backend & Web3 Developer",
-  sameAs: [profile.socials.github, profile.socials.linkedin, profile.socials.twitter],
+  sameAs: [
+    profile.socials.github,
+    profile.socials.linkedin,
+    profile.socials.twitter,
+  ],
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${manrope.variable} ${instrument.variable}`}>
       <body className="antialiased">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded focus:bg-purple focus:px-4 focus:py-2 focus:text-white">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded focus:bg-violet focus:px-4 focus:py-2 focus:text-white"
+        >
           Skip to content
         </a>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         {children}
       </body>
     </html>
