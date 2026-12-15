@@ -15,7 +15,7 @@ export default function About() {
       }
     >
       <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="panel p-6 sm:p-8">
+        <div className="panel p-6 sm:p-8" data-layer="Summary">
           <p className="text-lg leading-relaxed text-fg/90">{about.summary}</p>
           <p className="mt-4 text-sm text-mist">
             {profile.roles.join(" · ")} — based in {profile.location}.
@@ -44,7 +44,7 @@ export default function About() {
           </div>
         </div>
 
-        <div className="panel p-6 sm:p-8">
+        <div className="panel p-6 sm:p-8" data-layer="Experience">
           <p className="eyebrow flex items-center gap-2">
             <Briefcase size={14} /> Experience
           </p>
@@ -63,7 +63,7 @@ export default function About() {
       </div>
 
       <div className="mt-6">
-        <div className="panel p-6 sm:p-8">
+        <div className="panel p-6 sm:p-8" data-layer="Process">
           <p className="eyebrow">How I work</p>
           <ol className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {processSteps.map((s, i) => (

@@ -64,11 +64,21 @@ const jsonLd = {
   ],
 };
 
+/**
+ * Runs before first paint: on a first visit (per browser session) hide the
+ * page layers so the splash and build tour can reveal them. If the tour
+ * script never starts, everything is shown again after a few seconds.
+ */
+const tourBoot = `try{if(!sessionStorage.getItem("toured")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.classList.add("tour-pending");setTimeout(function(){if(!window.__tourStarted)d.classList.remove("tour-pending")},8000)}}catch(e){}`;
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${manrope.variable} ${instrument.variable}`}>
+    <html lang="en" className={`${manrope.variable} ${instrument.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: tourBoot }} />
+      </head>
       <body className="antialiased">
         <a
           href="#main"

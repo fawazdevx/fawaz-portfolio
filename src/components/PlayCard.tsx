@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight, SquareTerminal } from "lucide-react";
-import { openTerminal } from "./Chrome";
+import { openTerminal } from "@/lib/events";
 
 export default function PlayCard() {
   return (

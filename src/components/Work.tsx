@@ -28,7 +28,7 @@ export default function Work() {
       }
       intro="Contracts, backends and full products. Open any card for the details."
     >
-      <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+      <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects" data-layer="Filters">
         {filters.map((f) => {
           const count = f === "All" ? projects.length : projects.filter((p) => p.tags.includes(f)).length;
           return (
@@ -43,7 +43,7 @@ export default function Work() {
         {shown.map((p) => {
           const n = projects.indexOf(p) + 1;
           return (
-            <li key={p.name}>
+            <li key={p.name} data-layer={p.name}>
               <button
                 onClick={() => setOpen(p)}
                 className="panel panel-hover group block h-full w-full overflow-hidden text-left"
@@ -75,7 +75,7 @@ export default function Work() {
         })}
       </ul>
 
-      <div className="mt-10 flex flex-wrap justify-center gap-3">
+      <div className="mt-10 flex flex-wrap justify-center gap-3" data-layer="Links">
         <a href={profile.socials.github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
           All repositories on GitHub <ArrowUpRight size={15} />
         </a>

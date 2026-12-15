@@ -4,13 +4,10 @@ import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import Nav from "./Nav";
 import Loader from "./Loader";
+import Dock from "./Dock";
+import Tour from "./Tour";
 
 const Terminal = dynamic(() => import("./Terminal"));
-
-/** Opens the terminal from anywhere: window.dispatchEvent(new Event("open-terminal")). */
-export function openTerminal() {
-  window.dispatchEvent(new Event("open-terminal"));
-}
 
 export default function Chrome() {
   const [open, setOpen] = useState(false);
@@ -25,6 +22,8 @@ export default function Chrome() {
     <>
       <Loader />
       <Nav onTerminal={() => setOpen(true)} />
+      <Tour />
+      <Dock />
       {open && <Terminal onClose={() => setOpen(false)} />}
     </>
   );

@@ -15,7 +15,7 @@ export default function Tools() {
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {skillCategories.map((c) => (
-          <div key={c.title} className="panel panel-hover p-6">
+          <div key={c.title} className="panel panel-hover p-6" data-layer={c.title}>
             <p className="font-semibold">{c.title}</p>
             <div className="mt-4 flex flex-wrap gap-2">
               {c.skills.map((s) => (

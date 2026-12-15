@@ -26,7 +26,7 @@ export default function Studio() {
     >
       <div className="panel grid grid-cols-1 overflow-hidden lg:grid-cols-[230px_minmax(0,1fr)_290px]">
         {/* Layers */}
-        <div className="min-w-0 border-b border-[var(--line)] lg:border-b-0 lg:border-r">
+        <div data-layer="Layers panel" className="min-w-0 border-b border-[var(--line)] lg:border-b-0 lg:border-r">
           <p className="flex items-center gap-2 border-b border-[var(--line)] px-4 py-3 font-mono text-xs text-mist">
             <Layers size={14} /> Layers · {projects.length}
           </p>
@@ -50,7 +50,7 @@ export default function Studio() {
         </div>
 
         {/* Canvas */}
-        <div className="flex min-w-0 flex-col">
+        <div data-layer="Canvas" className="flex min-w-0 flex-col">
           <div className="flex items-center justify-between border-b border-[var(--line)] px-4 py-2.5 font-mono text-xs text-mist">
             <span className="truncate">{p.name.toLowerCase().replace(/\s+/g, "-")}.frame</span>
             <div className="flex gap-1">
@@ -83,7 +83,7 @@ export default function Studio() {
         </div>
 
         {/* Properties */}
-        <div className="min-w-0 border-t border-[var(--line)] lg:border-l lg:border-t-0">
+        <div data-layer="Properties" className="min-w-0 border-t border-[var(--line)] lg:border-l lg:border-t-0">
           <p className="border-b border-[var(--line)] px-4 py-3 font-mono text-xs text-mist">Properties</p>
           <div className="space-y-5 p-5">
             <div>

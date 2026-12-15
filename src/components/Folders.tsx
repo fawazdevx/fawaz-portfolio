@@ -18,7 +18,7 @@ import { about, processSteps, profile, services, stats } from "@/data/portfolio"
 import { callHref } from "@/lib/site";
 import Section from "./Section";
 import Window from "./Window";
-import { openTerminal } from "./Chrome";
+import { openTerminal } from "@/lib/events";
 
 type Tile = {
   id: string;
@@ -78,7 +78,7 @@ export default function Folders({
       <div className="canvas-dots rounded-[1.5rem] border border-[var(--line)] p-4 sm:p-8">
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-5">
           {tiles.map((t) => (
-            <li key={t.id}>
+            <li key={t.id} data-layer={`${t.label} folder`}>
               <button
                 onClick={() => (t.action ? t.action() : setOpen(t.id))}
                 className="group flex w-full flex-col items-center gap-3 rounded-2xl p-4 text-center hover:bg-violet/10 focus-visible:bg-violet/10"

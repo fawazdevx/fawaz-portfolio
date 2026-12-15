@@ -47,13 +47,13 @@ export default function Contact() {
               <span className="h-px w-8 bg-violet/50" />
               Contact
             </p>
-            <h2 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
+            <h2 data-layer="Heading" data-kind="text" className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
               Let&apos;s build something that <span className="accent">ships.</span>
             </h2>
             <p className="mt-5 max-w-md text-lg text-mist">
               Have a backend, contract or dApp in mind? Tell me about it and I&apos;ll reply within a day or two.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:max-w-sm">
+            <div className="mt-8 flex flex-col gap-3 sm:max-w-sm" data-layer="Call to action">
               <a href={callHref} className="btn btn-primary justify-between">
                 Book a call <ArrowUpRight size={16} />
               </a>
@@ -64,7 +64,7 @@ export default function Contact() {
                 <ArrowUpRight size={16} />
               </a>
             </div>
-            <ul className="mt-8 flex gap-2">
+            <ul className="mt-8 flex gap-2" data-layer="Socials">
               {socials.map(({ label, href, Icon }) => (
                 <li key={label}>
                   <a
@@ -81,7 +81,7 @@ export default function Contact() {
             </ul>
           </div>
 
-          <form onSubmit={submit} className="space-y-4">
+          <form onSubmit={submit} className="space-y-4" data-layer="Contact form">
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block">
                 <span className="mb-1.5 block text-sm text-mist">Name</span>

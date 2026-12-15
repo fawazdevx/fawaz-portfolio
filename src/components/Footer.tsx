@@ -34,7 +34,7 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      <div className="wrap flex flex-wrap justify-between gap-2 border-t border-[var(--line)] py-6 text-xs text-mist">
+      <div className="wrap flex flex-wrap justify-between gap-2 border-t border-[var(--line)] pb-28 pt-6 text-xs text-mist">
         <span>© {new Date().getFullYear()} {profile.fullName}</span>
         <span className="font-mono">Built with Next.js · purple on purpose</span>
       </div>

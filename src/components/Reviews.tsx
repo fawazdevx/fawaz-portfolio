@@ -8,7 +8,7 @@ const reviewHref = `mailto:${profile.email}?subject=${encodeURIComponent("Review
 export default function Reviews() {
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4" data-layer="Reviews header">
         <div>
           <p className="eyebrow">Reviews</p>
           <h3 className="mt-2 text-2xl font-semibold">
@@ -21,7 +21,7 @@ export default function Reviews() {
       </div>
 
       {reviews.length === 0 ? (
-        <div className="panel flex flex-col items-center gap-3 p-10 text-center">
+        <div className="panel flex flex-col items-center gap-3 p-10 text-center" data-layer="Review invite">
           <MessageSquareQuote size={28} className="text-lilac" />
           <p className="font-semibold">Worked with me on something?</p>
           <p className="max-w-md text-sm text-mist">
@@ -31,7 +31,7 @@ export default function Reviews() {
       ) : (
         <ul className="grid gap-5 md:grid-cols-3">
           {reviews.map((r) => (
-            <li key={r.name} className="panel flex flex-col p-6">
+            <li key={r.name} className="panel flex flex-col p-6" data-layer={`Review · ${r.name}`}>
               <p className="accent text-2xl leading-snug">“{r.quote}”</p>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-mist">{r.body}</p>
               <div className="mt-4 flex flex-wrap gap-1.5">
