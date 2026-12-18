@@ -299,20 +299,176 @@ html.tour-pending .loader {
 }
 
 .loader[data-done="true"] .splash {
-  transform: translateY(-16px) scale(0.96);
+  transform: translateY(-18px) scale(0.97);
 }
 
 .splash {
-  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-  animation: window-in 0.5s ease-out;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  width: min(92vw, 760px);
+  min-height: 380px;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgb(196 181 253 / 0.14);
+  background: #0e0918;
+  box-shadow:
+    0 40px 100px -30px rgb(0 0 0 / 0.9),
+    0 0 80px -30px rgb(139 92 246 / 0.5);
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: window-in 0.55s ease-out;
 }
 
-.loader-bar {
-  height: 100%;
-  border-radius: 99px;
-  background: linear-gradient(90deg, #8b5cf6, #e879f9);
-  box-shadow: 0 0 16px rgb(168 85 247 / 0.8);
-  transition: width 0.4s ease;
+.splash-info {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px 20px;
+  background: linear-gradient(180deg, #120b1f, #0c0815);
+}
+
+.splash-tile {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1.5px solid rgb(196 181 253 / 0.7);
+  background: linear-gradient(145deg, #2a1650, #120b1f);
+  color: white;
+  font-weight: 800;
+  box-shadow: 0 0 18px -4px rgb(167 139 250 / 0.8), inset 0 0 12px rgb(167 139 250 / 0.25);
+}
+
+.splash-tile-lg {
+  width: 4.6rem;
+  height: 4.6rem;
+  border-radius: 18px;
+  font-size: 2.2rem;
+  border-width: 2px;
+  box-shadow:
+    0 0 40px -4px rgb(196 181 253 / 0.9),
+    inset 0 0 22px rgb(196 181 253 / 0.35);
+}
+
+.splash-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(80% 70% at 75% 20%, rgb(168 85 247 / 0.85), transparent 70%),
+    radial-gradient(60% 60% at 30% 70%, rgb(109 40 217 / 0.7), transparent 75%),
+    linear-gradient(160deg, #1b0f33, #0a0612);
+}
+
+/* film grain */
+.splash-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* soft fade into the info panel */
+.splash-art::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 30%;
+  background: linear-gradient(90deg, #0e0918, transparent);
+}
+
+.splash-glow {
+  position: absolute;
+  right: -10%;
+  top: -20%;
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  background: rgb(232 121 249 / 0.45);
+  filter: blur(60px);
+  animation: splash-drift 6s ease-in-out infinite alternate;
+}
+
+/* blurred "screen" light at the bottom of the artwork */
+.splash-screen {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -14%;
+  height: 34%;
+  border-radius: 18px;
+  background: rgb(237 233 254 / 0.75);
+  filter: blur(18px);
+}
+
+.splash-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #8b5cf6, #c084fc, #e879f9);
+  box-shadow: 0 0 14px rgb(192 132 252 / 0.9);
+  transition: width 0.45s ease;
+}
+
+.splash-picker {
+  position: fixed;
+  left: 16px;
+  top: 22px;
+  animation: splash-float 3s ease-in-out infinite alternate;
+}
+
+.splash-dot {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: #8b5cf6;
+  box-shadow: 0 0 10px #8b5cf6;
+}
+
+.splash-hex {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  border-radius: 4px;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  background: #0a0612;
+  padding: 1px 5px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: white;
+}
+
+@keyframes splash-drift {
+  to {
+    transform: translate(-18%, 22%) scale(1.15);
+  }
+}
+
+@keyframes splash-float {
+  to {
+    transform: translate(10px, 6px);
+  }
+}
+
+@media (max-width: 640px) {
+  .splash {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .splash-art {
+    order: -1;
+    min-height: 180px;
+  }
+  .splash-art::after {
+    inset: auto 0 0 0;
+    width: auto;
+    height: 35%;
+    background: linear-gradient(0deg, #0e0918, transparent);
+  }
 }
 
 /* ---------- Build tour: hidden layers ---------- */
